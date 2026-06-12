@@ -1,7 +1,7 @@
 .portal-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 32px 0;
+  padding: 36px 0;
 }
 
 .hero-panel {
@@ -37,6 +37,17 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.patient-card:hover,
+.panel:hover,
+.stat-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
 .patient-card {
@@ -79,7 +90,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin: 16px 0;
+  margin: 20px 0;
 }
 
 .stat-card {
@@ -127,6 +138,14 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.appointment-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
 }
 
 .appointment-card h3 {
@@ -149,18 +168,18 @@
 }
 
 .confirmed {
-  color: #166534;
-  background: #dcfce7;
+  color: #14532d;
+  background: #d9fbe8;
 }
 
 .needs-intake {
-  color: #854d0e;
-  background: #fef3c7;
+  color: #713f12;
+  background: #fef0b9;
 }
 
 .reschedule-requested {
-  color: #075985;
-  background: #e0f2fe;
+  color: #0c4a6e;
+  background: #d7effd;
 }
 
 .visit-details {

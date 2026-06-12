@@ -219,11 +219,62 @@
   background: #16a34a;
 }
 
+.care-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  margin-top: 16px;
+  background: #f8fcfb;
+}
+
+.summary-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.summary-list dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.summary-list dd {
+  margin: 0;
+  color: var(--text-h);
+  text-align: right;
+}
+
 .scheduling-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 24px;
   margin-top: 16px;
+}
+
+.ready-status {
+  display: inline-flex;
+  margin-top: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #854d0e;
+  background: #fef3c7;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ready-status.ready {
+  color: #166534;
+  background: #dcfce7;
 }
 
 .request-form {
@@ -263,6 +314,7 @@
 @media (max-width: 900px) {
   .hero-panel,
   .content-grid,
+  .care-summary,
   .scheduling-panel,
   .request-form {
     grid-template-columns: 1fr;
@@ -289,11 +341,13 @@
   }
 
   .appointment-card,
-  .visit-details div {
+  .visit-details div,
+  .summary-list div {
     flex-direction: column;
   }
 
-  .visit-details dd {
+  .visit-details dd,
+  .summary-list dd {
     text-align: left;
   }
 }

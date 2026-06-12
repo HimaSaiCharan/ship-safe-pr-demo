@@ -6,6 +6,12 @@ const patient = {
   preferredContact: 'Text message',
   privacyNote: 'Only show appointment details after confirming date of birth.',
   maskedPhone: '(415) ***-0184',
+  maskedDateOfBirth: '**/**/1988',
+  careSummary: {
+    primaryClinic: 'North Bay Primary Care',
+    lastVerified: 'Jun 10',
+    emergencyContact: 'A. Johnson, (***) ***-4421',
+  },
 }
 
 const appointments = [
@@ -51,7 +57,11 @@ const appointmentStats = [
 ]
 
 function App() {
-  const selectedAppointment = appointments[1]
+  const selectedAppointment = getPriorityAppointment(appointments)
+  const intakeComplete = intakeItems.every((item) => item.complete)
+  const schedulingStatus = intakeComplete
+    ? 'Ready to schedule'
+    : 'Intake required'
 
   return (
     <main className="portal-shell">
@@ -73,6 +83,7 @@ function App() {
             <h2>{patient.name}</h2>
             <p>Preferred contact: {patient.preferredContact}</p>
             <p>Phone: {patient.maskedPhone}</p>
+            <p>Date of birth: {patient.maskedDateOfBirth}</p>
           </div>
           <p className="privacy-note">{patient.privacyNote}</p>
         </aside>
@@ -116,7 +127,7 @@ function App() {
 
         <aside className="panel detail-panel" aria-labelledby="detail-title">
           <div className="panel-heading">
-            <p className="eyebrow">Selected visit</p>
+            <p className="eyebrow">Priority visit</p>
             <h2 id="detail-title">{selectedAppointment.title}</h2>
           </div>
           <dl className="visit-details">
@@ -157,6 +168,32 @@ function App() {
         </aside>
       </div>
 
+      <section className="panel care-summary" aria-labelledby="summary-title">
+        <div>
+          <p className="eyebrow">Protected care summary</p>
+          <h2 id="summary-title">Verified patient context</h2>
+          <p>
+            Contact and birth date details remain masked until identity is
+            confirmed by clinic staff.
+          </p>
+        </div>
+
+        <dl className="summary-list">
+          <div>
+            <dt>Primary clinic</dt>
+            <dd>{patient.careSummary.primaryClinic}</dd>
+          </div>
+          <div>
+            <dt>Last verified</dt>
+            <dd>{patient.careSummary.lastVerified}</dd>
+          </div>
+          <div>
+            <dt>Emergency contact</dt>
+            <dd>{patient.careSummary.emergencyContact}</dd>
+          </div>
+        </dl>
+      </section>
+
       <section className="panel scheduling-panel" aria-labelledby="request-title">
         <div>
           <p className="eyebrow">Request care</p>
@@ -165,6 +202,9 @@ function App() {
             Patients can request a new appointment window after intake is
             complete. This preview keeps fields readable without submitting
             data.
+          </p>
+          <p className={intakeComplete ? 'ready-status ready' : 'ready-status'}>
+            {schedulingStatus}
           </p>
         </div>
 
@@ -181,8 +221,8 @@ function App() {
             Contact method
             <input type="text" value={patient.preferredContact} readOnly />
           </label>
-          <button type="button" disabled>
-            Submit request after intake
+          <button type="button" disabled={!intakeComplete}>
+            {intakeComplete ? 'Submit scheduling request' : 'Submit request after intake'}
           </button>
         </form>
       </section>
@@ -192,6 +232,16 @@ function App() {
 
 function getStatusClass(status) {
   return status.toLowerCase().replaceAll(' ', '-')
+}
+
+function getPriorityAppointment(appointmentList) {
+  return (
+    appointmentList.find((appointment) => appointment.status === 'Needs Intake') ||
+    appointmentList.find(
+      (appointment) => appointment.status === 'Reschedule Requested',
+    ) ||
+    appointmentList[0]
+  )
 }
 
 export default App

@@ -188,6 +188,12 @@
   text-align: right;
 }
 
+.section-help {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .checklist {
   display: grid;
   gap: 10px;
@@ -199,7 +205,7 @@
 .checklist li {
   display: flex;
   gap: 10px;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .check {
@@ -217,6 +223,14 @@
 .check.complete {
   border-color: #16a34a;
   background: #16a34a;
+}
+
+.item-state {
+  display: block;
+  margin-top: 2px;
+  color: #854d0e;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .scheduling-panel {
@@ -250,6 +264,11 @@
   background: #f8fafc;
 }
 
+.request-form input[readonly] {
+  cursor: default;
+  border-style: dashed;
+}
+
 .request-form button {
   grid-column: 1 / -1;
   min-height: 44px;
@@ -258,6 +277,12 @@
   color: #64748b;
   background: #e2e8f0;
   font-weight: 800;
+}
+
+.form-note {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 @media (max-width: 900px) {

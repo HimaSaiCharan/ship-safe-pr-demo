@@ -140,6 +140,10 @@ function App() {
 
           <section aria-labelledby="intake-title">
             <h3 id="intake-title">Intake checklist</h3>
+            <p className="section-help" id="intake-help">
+              Complete all intake items before requesting a new appointment
+              window.
+            </p>
             <ul className="checklist">
               {intakeItems.map((item) => (
                 <li key={item.label}>
@@ -149,7 +153,12 @@ function App() {
                   >
                     {item.complete ? '✓' : ''}
                   </span>
-                  {item.label}
+                  <span>
+                    {item.label}
+                    {!item.complete && (
+                      <span className="item-state">Incomplete</span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -161,14 +170,18 @@ function App() {
         <div>
           <p className="eyebrow">Request care</p>
           <h2 id="request-title">Scheduling request preview</h2>
-          <p>
+          <p id="request-help">
             Patients can request a new appointment window after intake is
             complete. This preview keeps fields readable without submitting
             data.
           </p>
         </div>
 
-        <form className="request-form" aria-label="Scheduling request preview">
+        <form
+          className="request-form"
+          aria-describedby="request-help request-disabled-note"
+          aria-label="Scheduling request preview"
+        >
           <label>
             Visit type
             <input type="text" value="Primary care follow-up" readOnly />
@@ -181,9 +194,17 @@ function App() {
             Contact method
             <input type="text" value={patient.preferredContact} readOnly />
           </label>
-          <button type="button" disabled>
+          <button
+            type="button"
+            aria-describedby="request-disabled-note"
+            disabled
+          >
             Submit request after intake
           </button>
+          <p className="form-note" id="request-disabled-note">
+            Scheduling requests are unavailable until the symptom questionnaire
+            is complete.
+          </p>
         </form>
       </section>
     </main>
